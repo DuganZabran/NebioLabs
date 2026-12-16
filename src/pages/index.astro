@@ -18,7 +18,7 @@ import Layout from '@layouts/Layout.astro';
           <a href="https://etsy.com/shop/nebiolabs" target="_blank" rel="noopener noreferrer" class="btn-primary">
             Shop on Etsy ↗
           </a>
-          <a href="/custom-embroidery" class="btn-outline text-navy border-navy hover:bg-navy hover:text-cream">
+          <a href={`${import.meta.env.BASE_URL}custom-embroidery`} class="btn-outline text-navy border-navy hover:bg-navy hover:text-cream">
             Custom Orders
           </a>
         </div>
@@ -61,7 +61,7 @@ import Layout from '@layouts/Layout.astro';
       </div>
       <div class="flex flex-col gap-3 items-start md:items-end">
         <p class="text-cream/50 text-sm max-w-xs md:text-right leading-relaxed">Shirts, bandannas, totes, and more — tell us what you want and we'll stitch it.</p>
-        <a href="/custom-embroidery" class="inline-block bg-green text-navy font-raleway font-bold tracking-widest uppercase text-sm px-8 py-3 hover:bg-cream transition-colors">
+        <a href={`${import.meta.env.BASE_URL}custom-embroidery`} class="inline-block bg-green text-navy font-raleway font-bold tracking-widest uppercase text-sm px-8 py-3 hover:bg-cream transition-colors">
           Get a Quote →
         </a>
       </div>

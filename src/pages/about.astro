@@ -52,8 +52,8 @@ import Layout from '@layouts/Layout.astro';
     <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
       <h2 class="font-raleway font-black text-4xl uppercase text-navy">Order something custom.</h2>
       <div class="flex gap-4">
-        <a href="/custom-embroidery" class="btn-primary">Custom Embroidery</a>
-        <a href="/contact" class="btn-outline text-navy border-navy hover:bg-navy hover:text-cream">Get in touch</a>
+        <a href={`${import.meta.env.BASE_URL}custom-embroidery`} class="btn-primary">Custom Embroidery</a>
+        <a href={`${import.meta.env.BASE_URL}contact`} class="btn-outline text-navy border-navy hover:bg-navy hover:text-cream">Get in touch</a>
       </div>
     </div>
   </section>

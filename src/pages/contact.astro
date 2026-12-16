@@ -57,7 +57,7 @@ import Layout from '@layouts/Layout.astro';
       <div>
         <p class="section-label text-navy/40 mb-6">Custom orders</p>
         <p class="text-navy/60 leading-relaxed mb-6">Looking for a custom embroidery piece? Fill out our intake form and we'll get back to you with a quote.</p>
-        <a href="/custom-embroidery" class="btn-primary inline-block">Start an Order →</a>
+        <a href={`${import.meta.env.BASE_URL}custom-embroidery`} class="btn-primary inline-block">Start an Order →</a>
       </div>
     </div>
   </section>
