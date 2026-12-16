@@ -12,15 +12,14 @@ import Layout from '@layouts/Layout.astro';
       </h1>
       <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-8">
         <p class="text-lg md:text-xl text-navy/60 max-w-md leading-relaxed font-light">
-          Clothing, art &amp; textiles — made with intention.<br />
-          <span class="text-navy/30 text-base italic">Tagline coming soon.</span>
+          Clothing, art &amp; textiles — made with intention.
         </p>
         <div class="flex flex-col sm:flex-row gap-4">
           <a href="https://etsy.com/shop/nebiolabs" target="_blank" rel="noopener noreferrer" class="btn-primary">
             Shop on Etsy ↗
           </a>
-          <a href="/gallery" class="btn-outline text-navy border-navy hover:bg-navy hover:text-cream">
-            View Work
+          <a href="/custom-embroidery" class="btn-outline text-navy border-navy hover:bg-navy hover:text-cream">
+            Custom Orders
           </a>
         </div>
       </div>
@@ -51,48 +50,17 @@ import Layout from '@layouts/Layout.astro';
     </div>
   </section>
 
-  <!-- Gallery preview -->
-  <section class="bg-cream px-6 md:px-12 py-24">
-    <div class="max-w-6xl mx-auto">
-      <div class="flex justify-between items-end mb-12">
-        <div>
-          <p class="section-label text-navy/40 mb-3">Recent work</p>
-          <h2 class="font-raleway font-black text-4xl md:text-5xl uppercase text-navy">Gallery</h2>
-        </div>
-        <a href="/gallery" class="btn-outline text-navy border-navy hover:bg-navy hover:text-cream hidden md:inline-block">
-          See all
-        </a>
-      </div>
-      <!-- Placeholder grid -->
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
-        {Array.from({ length: 6 }).map((_, i) => (
-          <div
-            class:list={[
-              'aspect-square flex items-end p-4',
-              i % 3 === 0 ? 'bg-terra/20' : i % 3 === 1 ? 'bg-navy/10' : 'bg-green/10',
-            ]}
-          >
-            <p class="section-label text-navy/30">Photo {i + 1}</p>
-          </div>
-        ))}
-      </div>
-      <a href="/gallery" class="btn-outline text-navy border-navy hover:bg-navy hover:text-cream mt-8 md:hidden inline-block">
-        See all work
-      </a>
-    </div>
-  </section>
-
   <!-- Custom embroidery band -->
   <section class="bg-navy px-6 md:px-12 py-20">
     <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
       <div>
         <p class="section-label text-cream/30 mb-4">New offering</p>
         <h2 class="font-raleway font-black text-4xl md:text-5xl uppercase text-cream leading-tight">
-          Custom pet<br />embroidery.
+          Custom<br />embroidery.
         </h2>
       </div>
       <div class="flex flex-col gap-3 items-start md:items-end">
-        <p class="text-cream/50 text-sm max-w-xs md:text-right leading-relaxed">Send us a photo of your pet — we'll stitch it into something you'll keep forever.</p>
+        <p class="text-cream/50 text-sm max-w-xs md:text-right leading-relaxed">Shirts, bandannas, totes, and more — tell us what you want and we'll stitch it.</p>
         <a href="/custom-embroidery" class="inline-block bg-green text-navy font-raleway font-bold tracking-widest uppercase text-sm px-8 py-3 hover:bg-cream transition-colors">
           Get a Quote →
         </a>
