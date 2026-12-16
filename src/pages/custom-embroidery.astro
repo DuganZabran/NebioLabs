@@ -1,0 +1,91 @@
+---
+import Layout from '@layouts/Layout.astro';
+import QRCode from 'qrcode';
+
+const FORM_URL = 'https://forms.gle/KS7a5DsxFVYmJXjg8';
+
+const qrSvg = await QRCode.toString(FORM_URL, {
+  type: 'svg',
+  color: {
+    dark: '#0a2063',
+    light: '#f5f2ec',
+  },
+  margin: 2,
+  width: 240,
+});
+---
+
+<Layout title="Custom Embroidery" description="Order a custom embroidery piece from Nebio Labs — shirts, bandannas, totes, and more.">
+  <!-- Hero -->
+  <section class="bg-navy text-cream pt-32 pb-16 px-6 md:px-12">
+    <div class="max-w-6xl mx-auto">
+      <p class="section-label text-cream/30 mb-6">Custom Orders</p>
+      <h1 class="font-raleway font-black text-6xl md:text-8xl uppercase leading-none">
+        Your design,<br /><span class="text-green">stitched.</span>
+      </h1>
+      <p class="text-cream/60 text-lg mt-8 max-w-md leading-relaxed font-light">
+        Tell us what you want and we'll come back with pricing and a timeline for a one-of-a-kind embroidery piece — shirts, bandannas, totes, and more.
+      </p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="bg-cream px-6 md:px-12 py-24">
+    <div class="max-w-6xl mx-auto">
+      <p class="section-label text-navy/40 mb-12">How it works</p>
+      <div class="grid md:grid-cols-3 gap-8 mb-24">
+        {[
+          { step: '01', title: 'Submit the form', body: 'Fill out our quick intake form. Describe your design and we\'ll take it from there.' },
+          { step: '02', title: 'We review & quote', body: 'Within a few days we\'ll reply with pricing, sizing options, and an estimated turnaround.' },
+          { step: '03', title: 'We get to work', body: 'Once you approve the quote we start stitching. Final piece is shipped directly to you.' },
+        ].map(({ step, title, body }) => (
+          <div class="border-t-2 border-navy/10 pt-8">
+            <p class="font-raleway font-black text-5xl text-green mb-4">{step}</p>
+            <p class="font-raleway font-bold text-sm tracking-widest uppercase text-navy mb-3">{title}</p>
+            <p class="text-navy/60 leading-relaxed">{body}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- CTA + QR code -->
+      <div class="grid md:grid-cols-2 gap-16 items-center">
+        <!-- CTA -->
+        <div>
+          <h2 class="font-raleway font-black text-4xl md:text-5xl uppercase text-navy leading-none mb-6">
+            Ready to<br />start your<br />order?
+          </h2>
+          <p class="text-navy/60 leading-relaxed mb-8 max-w-sm">
+            Tap the button or scan the QR code to open the intake form. It takes under two minutes.
+          </p>
+          <a
+            href={FORM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary inline-block"
+          >
+            Open Intake Form ↗
+          </a>
+        </div>
+
+        <!-- QR code -->
+        <div class="flex flex-col items-start gap-4">
+          <div class="border border-navy/10 p-4 inline-block" set:html={qrSvg} />
+          <p class="section-label text-navy/40">Scan to open the form on your phone</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing note band -->
+  <section class="bg-terra px-6 md:px-12 py-20">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+      <h2 class="font-raleway font-black text-4xl md:text-5xl uppercase text-cream leading-tight">
+        Every piece<br />is one<br />of a kind.
+      </h2>
+      <div class="space-y-4 text-cream/80 leading-relaxed">
+        <p>Pricing varies based on design complexity, size, and materials. Quotes are free and there's no commitment until you approve.</p>
+        <p>Most pieces ship within 2–3 weeks of approval. Rush orders may be available — just ask.</p>
+      </div>
+    </div>
+  </section>
+</Layout>
