@@ -2,7 +2,6 @@ import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 
 export default defineConfig({
-  site: 'https://duganzabran.github.io',
-  base: '/NebioLabs/',
+  site: 'https://shopnebio.com',
   integrations: [tailwind()],
 });
